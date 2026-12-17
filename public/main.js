@@ -596,6 +596,7 @@ function initGalleryModal() {
 
     const type = item.dataset.type || 'image';
     const src = item.dataset.src || item.src;
+    const downloadSrc = item.dataset.download || src;
     const title = item.dataset.title || item.alt || '';
     const hasGalleryNav = currentList.length > 1;
     const slideClass = direction === 'next' ? 'modal-slide-next' : (direction === 'prev' ? 'modal-slide-prev' : '');
@@ -607,7 +608,7 @@ function initGalleryModal() {
             <video src="${src}" controls autoplay style="width:100%; max-height:72vh; border-radius:8px; border:1px solid #e60023;"></video>
           </div>
           <h3 style="margin-top:0.85rem; font-family:'Montserrat',sans-serif; color:#ffffff;">${title}</h3>
-          ${hasGalleryNav ? buildNavHtml(src, title, false) : ''}
+          ${hasGalleryNav ? buildNavHtml(downloadSrc, title, false) : ''}
         </div>
       `;
     } else {
@@ -617,7 +618,7 @@ function initGalleryModal() {
             <img src="${src}" alt="${title}" decoding="async" style="max-width:100%; max-height:70vh; border-radius:10px; border:1px solid rgba(230,0,35,0.55); object-fit:contain;" />
           </div>
           <h3 style="margin-top:0.85rem; font-family:'Montserrat',sans-serif; color:#ffffff;">${title}</h3>
-          ${buildNavHtml(src, title, true)}
+          ${buildNavHtml(downloadSrc, title, true)}
         </div>
       `;
     }
