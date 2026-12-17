@@ -14,8 +14,21 @@ app.get('/api', (req, res) => {
   res.json({ status: 'ok', message: 'Web Sion API is running' });
 });
 
-// Phục vụ giao diện web tĩnh từ thư mục public
-app.use(express.static(path.join(__dirname, 'public')));
+// Phục vụ giao diện web tĩnh từ thư mục public kèm HTTP Cache-Control tối ưu
+app.use(express.static(path.join(__dirname, 'public'), {
+  etag: true,
+  lastModified: true,
+  setHeaders: (res, filePath) => {
+    const normalized = filePath.replace(/\\/g, '/');
+    if (normalized.includes('/Asset/')) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (/\.(css|js)$/i.test(normalized)) {
+      res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+    } else if (/\.html$/i.test(normalized)) {
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+    }
+  }
+}));
 
 // SPA fallback (Express 5 compatible)
 app.use((req, res) => {

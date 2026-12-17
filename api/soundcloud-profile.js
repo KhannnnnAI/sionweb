@@ -72,6 +72,7 @@ module.exports = async function handler(req, res) {
 
   try {
     if (profileCache && (Date.now() - profileCache.timestamp) < CACHE_TTL) {
+      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
       return res.status(200).json(profileCache.data);
     }
 
@@ -133,11 +134,13 @@ module.exports = async function handler(req, res) {
 
     profileCache = { data: responseData, timestamp: Date.now() };
 
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
     return res.status(200).json(responseData);
 
   } catch (err) {
     console.error('API Error:', err.message);
     if (profileCache) {
+      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
       return res.status(200).json(profileCache.data);
     }
     return res.status(500).json({ error: 'Không thể lấy dữ liệu SoundCloud Profile: ' + err.message });
