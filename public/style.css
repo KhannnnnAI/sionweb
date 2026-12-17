@@ -1819,30 +1819,35 @@ body.loaded .hero-carl-right {
 
 .preloader-logo {
   width: 250px;
-  animation: logo-warp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: logo-warp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
-  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.5));
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.55));
 }
 
 @keyframes logo-warp {
   0% {
-    transform: scale3d(0.75, 0.75, 1);
+    transform: scale3d(0.65, 0.65, 1);
     opacity: 0;
   }
 
-  45% {
+  35% {
     transform: scale3d(1, 1, 1);
     opacity: 1;
   }
 
+  78% {
+    transform: scale3d(1.08, 1.08, 1);
+    opacity: 1;
+  }
+
   100% {
-    transform: scale3d(1.35, 1.35, 1);
+    transform: scale3d(2.1, 2.1, 1);
     opacity: 0;
   }
 }
 
 #universe-preloader.flash-exit {
-  animation: light-speed-flash 0.3s ease-out forwards;
+  animation: light-speed-flash 0.48s ease-out forwards;
 }
 
 @keyframes light-speed-flash {
@@ -1851,9 +1856,9 @@ body.loaded .hero-carl-right {
     opacity: 1;
   }
 
-  35% {
+  32% {
     background: #fff;
-    opacity: 0.7;
+    opacity: 0.78;
   }
 
   100% {

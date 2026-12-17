@@ -988,8 +988,8 @@ function initHeroTypewriter() {
       } else {
         clearInterval(interval);
       }
-    }, 38);
-  }, 120);
+    }, 45);
+  }, 220);
 }
 
 /* ==========================================================================
@@ -1023,32 +1023,26 @@ function initPreloader() {
     return;
   }
 
-  let seenIntro = false;
-  try {
-    seenIntro = sessionStorage.getItem('sion_intro_seen') === '1';
-  } catch (_) { }
-
-  if (PerformanceEngine.isReducedMotion || seenIntro) {
+  if (PerformanceEngine.isReducedMotion) {
     preloader.remove();
     document.body.classList.add('loaded');
     initHeroTypewriter();
     return;
   }
 
-  try {
-    sessionStorage.setItem('sion_intro_seen', '1');
-  } catch (_) { }
-
-  // Thoát nhanh ~450ms (thay vì 2000ms) để LCP hiển thị sớm nhưng vẫn giữ hiệu ứng intro gọn
+  // Hiệu ứng intro mượt ~1.15s (logo-warp 1.2s + flash-exit 0.48s) — đủ chậm để đẹp nhưng không bị lê thê 2.5s
   setTimeout(() => {
     preloader.classList.add('flash-exit');
-    document.body.classList.add('loaded');
-    initHeroTypewriter();
+
+    setTimeout(() => {
+      document.body.classList.add('loaded');
+      initHeroTypewriter();
+    }, 160);
 
     setTimeout(() => {
       preloader.remove();
-    }, 320);
-  }, 450);
+    }, 500);
+  }, 1150);
 }
 
 function initScrollReveal() {
